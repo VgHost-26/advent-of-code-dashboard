@@ -37,7 +37,7 @@ DASHBOARD_DIR = os.path.join(ROOT_DIR, "dashboard")
 
 # No hardcoded year: current calendar year; aoc.json / `aoc init --year` overrides.
 DEFAULT_YEAR = datetime.now().year
-DEFAULT_TOTAL_DAYS = 12
+DEFAULT_TOTAL_DAYS = 25
 
 DEFAULT_CONFIG = {
     "year": DEFAULT_YEAR,
