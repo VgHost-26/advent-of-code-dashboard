@@ -1,0 +1,45 @@
+#!/bin/sh
+# Universal AoC CLI wrapper (POSIX sh; works on Linux/macOS + Git Bash/WSL).
+# Canonical logic lives in scripts/aoc.py; this only finds Python + bootstraps .venv.
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+VENV="$ROOT/.venv"
+VENV_PY_UNIX="$VENV/bin/python"
+VENV_PY_WIN="$VENV/Scripts/python.exe"
+PY=""
+
+if [ -x "$VENV_PY_UNIX" ]; then
+    PY="$VENV_PY_UNIX"
+elif [ -x "$VENV_PY_WIN" ]; then
+    PY="$VENV_PY_WIN"
+elif command -v python3 >/dev/null 2>&1; then
+    PY="python3"
+elif command -v python >/dev/null 2>&1; then
+    PY="python"
+else
+    echo "[aoc] Python not found; install Python 3.10+" >&2
+    exit 1
+fi
+
+if [ ! -x "$VENV_PY_UNIX" ] && [ ! -x "$VENV_PY_WIN" ]; then
+    echo "[aoc] virtualenv not found — creating .venv ..."
+    "$PY" -m venv "$VENV" || true
+    if [ -x "$VENV_PY_UNIX" ]; then
+        PY="$VENV_PY_UNIX"
+    elif [ -x "$VENV_PY_WIN" ]; then
+        PY="$VENV_PY_WIN"
+    fi
+    if ! "$PY" -m pip --version >/dev/null 2>&1; then
+        "$PY" -m ensurepip --upgrade >/dev/null 2>&1 || true
+    fi
+    if ! "$PY" -c "import requests" >/dev/null 2>&1; then
+        "$PY" -m pip --quiet install -r "$ROOT/requirements.txt" || \
+            echo "[aoc] warning: could not install requirements (run: $PY -m pip install -r requirements.txt)" >&2
+    fi
+elif ! "$PY" -c "import requests" >/dev/null 2>&1; then
+    "$PY" -m pip --quiet install -r "$ROOT/requirements.txt" || \
+        echo "[aoc] warning: could not install requirements (run: $PY -m pip install -r requirements.txt)" >&2
+fi
+
+exec "$PY" "$ROOT/scripts/aoc.py" "$@"

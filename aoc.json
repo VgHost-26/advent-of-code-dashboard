@@ -1,0 +1,8 @@
+{
+  "year": 2026,
+  "total_days": 12,
+  "languages": [],
+  "default_language": null,
+  "commit_prefix": "wip:",
+  "skip_bench_on_wip": true
+}

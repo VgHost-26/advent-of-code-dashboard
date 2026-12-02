@@ -1,0 +1,39 @@
+# Security
+.env
+.env.*.local
+*.local.*
+local/
+
+# AoC content: real puzzle inputs are Eric Wastl's property -- keep them out of
+# any public repo (see adventofcode.com FAQ); they are re-fetched per user.
+inputs/
+
+# Scraped titles are transient; puzzle text is never persisted (see scripts/scraper.py)
+
+# Benchmarks (see scripts/benchmark.py)
+.bench-build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.DS_Store
+.pnpm-store
+
+# Build / OS artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.vscode/*
+!.vscode/extensions.json
+.idea
